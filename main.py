@@ -1,12 +1,32 @@
 import telebot
 import random
 import sqlite3
+import os
+from flask import Flask
+from threading import Thread
 
-# 1. BOT SOZLAMALARI VA ADMIN TIZIMI
-BOT_TOKEN = "8342754497:AAFNpckz-Iy_mfhklpQkYJxK-vg0IxQV9WM"  # O'z botingiz tokeni
+app = Flask('')
+
+@app.route('/')
+def home():
+    return "Bot is running!"
+
+def run():
+    app.run(host='0.0.0.0', port=10000)
+
+def keep_alive():
+    t = Thread(target=run)
+    t.start()
+
+
+keep_alive()
+
+BOT_TOKEN = os.environ.get('8342754497:AAFNpckz-Iy_mfhklpQkYJxK-vg0IxQV9WM')
 bot = telebot.TeleBot(BOT_TOKEN)
 
-ADMIN_ID = 8018098892  # Sizning shaxsiy Telegram ID raqamingiz
+bot = telebot.TeleBot(BOT_TOKEN)
+
+ADMIN_ID = 8018098892  
 
 ADMIN_KARTA = {
     "name": "👑 Admin God Mode",
@@ -14,7 +34,7 @@ ADMIN_KARTA = {
     "rarity": "🌌 Ilohiy (Immortal)",
     "atk": 999999,
     "hp": 9999999,
-    "image": "ibb.co"  # Haqiqiy rasm linki
+    
 }
 
 # 2. HAQIQIY RASMLAR LINKI BILAN ANIME KARTALARI BAZASI
@@ -139,11 +159,11 @@ def roll_cmd(message):
         f"👤 O'yinchi: @{message.from_user.username or message.from_user.first_name}"
     )
     try:
-        # Kompyuter loyiha papkasidagi JPEG rasmni ochib yuklash
+        
         with open(karta['image'], 'rb') as photo:
             bot.send_photo(message.chat.id, photo, caption=javob, parse_mode="Markdown")
     except Exception as e:
-        # Agar rasm nomi kodda noto'g'ri yozilgan bo'lsa, bot o'chmaydi, faqat matn yuboradi
+      
         bot.reply_to(message, javob + f"\n\n⚠️ Rasm xatosi: {e}", parse_mode="Markdown")
 
 
