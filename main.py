@@ -21,7 +21,7 @@ def keep_alive():
 
 keep_alive()
 
-BOT_TOKEN = os.environ.get('8342754497:AAFNpckz-Iy_mfhklpQkYJxK-vg0IxQV9WM')
+BOT_TOKEN = '8142754497:AAHnNckz-Iy_mFhkipQkYJxX-vgWixQV9NM'
 bot = telebot.TeleBot(BOT_TOKEN)
 
 bot = telebot.TeleBot(BOT_TOKEN)
